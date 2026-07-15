@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: snakerflow
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/snakerflow?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+
+    hikari:
+      minimum-idle: 10
+      maximum-pool-size: 50
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      validation-timeout: 5000
+      keepalive-time: 120000
+      pool-name: MyHikariCP
+      auto-commit: true
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        current_session_context_class: org.springframework.orm.hibernate5.SpringSessionContext
+
+
+  cache:
+    type: ehcache
+
+  redis:
+    host: localhost
+    port: 6379
+    database: 0
+    timeout: 5000ms
+
+  snakerflow:
+    db-type: mysql
+    access-type: mybatis
+    scheduler-type: spring
+    cache-type: spring
+    auto-schema: true
+    auto-deploy: false
+    process-locations:
+      - classpath*:flows/*.snaker
+

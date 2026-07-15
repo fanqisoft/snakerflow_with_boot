@@ -1,0 +1,23 @@
+package cn.coreqi.snakerflow.test.query;
+
+import org.junit.Test;
+import cn.coreqi.snakerflow.repository.Page;
+import cn.coreqi.snakerflow.repository.QueryFilter;
+import cn.coreqi.snakerflow.domain.entity.Process;
+import cn.coreqi.snakerflow.test.TestSnakerBase;
+
+/**
+ * 流程定义查询测试
+ * @author yuqs
+ * @since 1.0
+ */
+public class TestQueryProcess extends TestSnakerBase {
+	@Test
+	public void test() {
+		System.out.println(engine.process().getProcesss(null));
+		System.out.println(engine.process().getProcesss(new Page<Process>(), 
+				new QueryFilter().setName("subprocess1")));
+		System.out.println(engine.process().getProcessByVersion("subprocess1", 0));
+		System.out.println(engine.process().getProcessByName("subprocess1"));
+	}
+}
